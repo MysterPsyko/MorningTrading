@@ -61,7 +61,7 @@
 
 /* Responsive layout refresh */
 .shell,.layout>div,.card,.stat{min-width:0}
-.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .rulebox,.fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .check span,.statnote,.caption,.rule,.hint{overflow-wrap:anywhere}
@@ -144,6 +144,11 @@
   .riskcontrols label{flex:1 1 100%}
   .market-grid{grid-template-columns:1fr}
 }
+
+/* Center the workspace exactly between the fixed side columns on wide screens. */
+@media(min-width:1181px){
+  .shell{width:min(1180px,calc(100vw - 542px));max-width:none;margin-left:max(286px,calc(50vw - 575px));margin-right:0}
+}
 </style>
 </head>
 <body><main class="shell">
@@ -206,4 +211,3 @@ $('saveSession').onclick=()=>{s.sessions=s.sessions||[];s.sessions.push({date:ne
 let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('installApp').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){alert('Pour installer MorningTrading : touche Partager, puis « Sur l’écran d’accueil ».')}else{alert('Pour installer MorningTrading : ouvre le menu du navigateur, puis choisis « Installer cette page comme application » ou « Installer MorningTrading ».')}};window.addEventListener('appinstalled',()=>toast('MorningTrading est installé'));
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
 </script></body></html>
-
