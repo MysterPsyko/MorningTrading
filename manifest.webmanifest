@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Rituel — Préparation de trading",
-  "short_name": "Rituel Trading",
-  "description": "Routine de trading, calculateur de position et suivi du risque FTMO.",
+  "name": "MorningTrading",
+  "short_name": "MorningTrading",
+  "description": "MorningTrading — routine de trading, calculateur de position et suivi du risque FTMO.",
   "lang": "fr-FR",
   "start_url": "./index.html",
   "scope": "./",
