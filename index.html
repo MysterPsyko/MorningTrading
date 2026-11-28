@@ -58,6 +58,88 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .layout>div{display:contents}.layout{grid-template-areas:"ritual plan" "profit guard" ". journal"}.layout>div:first-child>.card:first-child{grid-area:ritual}.layout>div:last-child>.card:nth-child(2){grid-area:plan;display:flex;flex-direction:column}.layout>div:first-child>.card:nth-child(2){grid-area:profit}.layout>div:last-child>.card:first-child{grid-area:guard}.layout>div:last-child>.card:nth-child(3){grid-area:journal}.layout>div:last-child>.card:nth-child(2) .notes{flex:1;min-height:170px}
 @media(max-width:800px){.layout{grid-template-areas:"ritual" "plan" "guard" "profit" "journal"}.layout>div:last-child>.card:nth-child(2) .notes{min-height:140px}}
+
+/* Responsive layout refresh */
+.shell,.layout>div,.card,.stat{min-width:0}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.rulebox,.fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.check span,.statnote,.caption,.rule,.hint{overflow-wrap:anywhere}
+@media(max-width:1180px){
+  .journal-drawer{width:240px;padding:20px 14px}
+  .shell{width:auto;max-width:none;margin:0 16px 0 258px;padding:22px 16px 38px}
+  .market-sidebar{position:relative;inset:auto;width:auto;margin:0 16px 20px 258px;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+  .market-card{margin:0}
+  .market-foot{grid-column:1/-1}
+}
+@media(max-width:900px){
+  .journal-drawer{width:200px;padding:18px 12px}
+  .shell{margin-left:218px;margin-right:14px;padding:20px 12px 32px}
+  .market-sidebar{margin-left:218px;margin-right:14px}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .top{gap:14px}
+  .topright{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .hero{gap:16px}
+  .datebox{flex:0 0 auto}
+}
+@media(max-width:640px){
+  body{padding-bottom:78px}
+  .journal-drawer{position:fixed;inset:auto 0 0;width:auto;height:68px;max-height:68px;z-index:30;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--paper);border-right:0;border-top:1px solid var(--line);box-shadow:0 -4px 18px #00000012}
+  .drawer-head{margin:0;flex:0 0 auto}
+  .sidebar-brand{font-size:14px;gap:7px}
+  .sidebar-brand .mark{width:30px;height:30px}
+  .journal-drawer .side-nav{display:flex;align-items:center;gap:3px;margin:0}
+  .journal-drawer .side-label,.journal-drawer .drawer-content,.journal-drawer .sidebar-bottom,.journal-drawer .sidebar-calc{display:none!important}
+  .side-link{justify-content:center;gap:6px;width:auto;padding:10px 8px;font-size:11px;white-space:nowrap}
+  .side-link .nav-icon{width:auto}
+  .sidebar-save-card{display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;flex:0 0 auto}
+  .sidebar-save-card .cardhead{display:none!important}
+  .sidebar-save-card .primary{width:40px;height:40px;margin:0!important;padding:0!important;font-size:0!important}
+  .sidebar-save-card .primary:after{content:'＋';font-size:18px}
+  .shell{width:100%;max-width:none;margin:0;padding:16px 14px 24px}
+  .market-sidebar{position:static;inset:auto;width:auto;margin:0 14px 16px;padding:16px;border-radius:14px}
+  .market-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+  .top{align-items:flex-start;flex-wrap:wrap;margin-bottom:22px}
+  .brand{font-size:16px}
+  .topright{flex:1 1 100%;justify-content:flex-start;gap:7px}
+  .topright .live{display:inline-flex}
+  .topright>.live:last-child{display:none}
+  .topright button,.topright select{min-height:36px}
+  .hero{align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+  .datebox{text-align:left;padding-top:0}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat{padding:14px}
+  .statval{font-size:clamp(19px,5vw,24px);overflow-wrap:anywhere}
+  .card{padding:17px;margin-bottom:12px}
+  .layout{gap:0}
+  .cardhead{gap:10px}
+  .rulebox,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dayline{flex-wrap:wrap;gap:5px}
+  .check{gap:9px}
+  .checksmall{font-size:10px;text-align:right}
+  .footer{padding:0 4px 8px;line-height:1.5}
+}
+@media(max-width:390px){
+  .shell{padding:14px 10px 20px}
+  .topright{gap:5px}
+  .topright select{max-width:112px}
+  .topright button{padding:7px 8px;font-size:11px}
+  .journal-drawer{gap:5px;padding:8px}
+  .sidebar-brand{font-size:12px;gap:5px}
+  .sidebar-brand .mark{width:27px;height:27px}
+  .side-link .nav-text{font-size:0}
+  .side-link .nav-icon{font-size:18px}
+  .side-link{padding:9px 5px;font-size:10px}
+  .sidebar-save-card .primary{width:34px;height:36px}
+  .stats{grid-template-columns:1fr}
+  .rulebox,.fields{grid-template-columns:1fr}
+  .cardhead>div{min-width:0}
+  .cardhead .badge{white-space:normal}
+  .riskcontrols{flex-wrap:wrap}
+  .riskcontrols label{flex:1 1 100%}
+  .market-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body><main class="shell">
