@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rituel-shell-v4';
+const CACHE_NAME = 'rituel-shell-v5';
 const APP_SHELL = [
   './',
   './index.html',
