@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rituel-shell-v2';
+const CACHE_NAME = 'rituel-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -51,4 +51,3 @@ self.addEventListener('fetch', event => {
     }))
   );
 });
-
